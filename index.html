@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- PLACEHOLDER: title and description – first name or nickname only, no surname -->
+  <title>Carlos · 14 · Dev</title>
+  <meta name="description" content="Small portfolio of Carlos: projects, tech stack and contact." id="meta-description">
+  <style>
+    /* ============================================================
+       Colors & basics
+       ============================================================ */
+    :root {
+      --bg: #fbf8f2;
+      --surface: #ffffff;
+      --ink: #1d1c1a;
+      --muted: #6b675f;
+      --border: #e6e0d4;
+      --accent: #e45d40;
+      --accent-soft: #fdeae3;
+      --teal: #2c7a76;
+      --teal-soft: #e3f2f0;
+      --yellow: #fff0b8;
+      --code-bg: #23262b;
+      --code-ink: #e9e6df;
+      --shadow: 0 2px 0 var(--border), 0 12px 28px -18px rgba(29, 28, 26, .25);
+      --radius: 12px;
+      --max: 980px;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141517;
+      --surface: #1c1e21;
+      --ink: #f4f1ea;
+      --muted: #a5a29b;
+      --border: #303338;
+      --accent: #ff8a6c;
+      --accent-soft: #352520;
+      --teal: #74c7c1;
+      --teal-soft: #1c312f;
+      --yellow: #3b3219;
+      --code-bg: #101214;
+      --code-ink: #e9e6df;
+      --shadow: 0 2px 0 var(--border), 0 12px 28px -18px rgba(0, 0, 0, .6);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 100;
+      background: var(--accent); color: #fff; padding: .6rem 1rem;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+
+    /* ============================================================
+       Navigation
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+    .brand {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-family: var(--mono); font-size: .92rem; font-weight: 700; color: var(--ink);
+    }
+    .brand-mark {
+      width: 1.35rem; height: 1.35rem; border-radius: 5px;
+      background: var(--accent); color: #fff;
+      display: inline-grid; place-items: center; font-size: .8rem;
+      transform: rotate(-6deg);
+    }
+    .nav-links { display: flex; align-items: center; gap: .2rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a {
+      display: block; color: var(--muted); font-size: .9rem; font-weight: 500;
+      padding: .45rem .75rem; border-radius: 8px;
+      transition: background .15s ease, color .15s ease;
+    }
+    .nav-links a:hover, .nav-links a[aria-current="true"] {
+      color: var(--ink); background: var(--accent-soft); text-decoration: none;
+    }
+    .nav-actions { display: flex; align-items: center; gap: .45rem; }
+    .icon-btn {
+      display: inline-grid; place-items: center;
+      width: 2.3rem; height: 2.3rem;
+      border: 1px solid var(--border); border-radius: 9px;
+      background: var(--surface); color: var(--ink);
+      cursor: pointer; font-size: 1rem;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .lang-btn {
+      width: auto; padding: 0 .6rem;
+      font-family: var(--mono); font-size: .78rem; font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .menu-btn { display: none; }
+
+    /* ============================================================
+       Hero
+       ============================================================ */
+    .hero { padding: 4.5rem 0 4rem; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 3rem; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-family: var(--mono); font-size: .76rem; font-weight: 600;
+      background: var(--yellow); color: var(--ink);
+      border: 1px solid var(--border);
+      padding: .3rem .7rem; border-radius: 999px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.35rem);
+      line-height: 1.12; letter-spacing: -.035em;
+      margin: 1.2rem 0 .8rem; font-weight: 750;
+    }
+    .highlight {
+      background: linear-gradient(transparent 62%, var(--accent-soft) 62%);
+      padding: 0 .12em;
+    }
+    .role {
+      font-family: var(--mono); font-size: .95rem; color: var(--muted);
+      margin: 0 0 1.25rem;
+    }
+    .role .dot { color: var(--accent); margin: 0 .35rem; }
+    .lead { max-width: 54ch; color: var(--muted); font-size: 1.03rem; margin: 0 0 1.8rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .68rem 1.1rem; border-radius: 10px;
+      font-size: .92rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      box-shadow: 0 2px 0 var(--border);
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--border); text-decoration: none; border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--border); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 70%, #000); }
+    .btn-primary:hover { box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 70%, #000); border-color: var(--accent); filter: brightness(1.04); }
+
+    /* Terminal card */
+    .terminal {
+      background: var(--code-bg); color: var(--code-ink);
+      border: 1px solid #34383f;
+      border-radius: var(--radius);
+      box-shadow: 0 14px 32px -20px rgba(0, 0, 0, .55);
+      overflow: hidden;
+      font-family: var(--mono); font-size: .84rem;
+    }
+    .terminal-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: .65rem .95rem; background: #1a1c20;
+      border-bottom: 1px solid #32363c;
+    }
+    .terminal-dots { display: flex; align-items: center; gap: .4rem; }
+    .terminal-dots span { width: .62rem; height: .62rem; border-radius: 50%; }
+    .dot-red { background: #f26d5b; }
+    .dot-yellow { background: #f5c451; }
+    .dot-green { background: #5bc98a; }
+    .terminal-title { color: #9ba0a8; font-size: .74rem; white-space: nowrap; }
+    .terminal-body { padding: 1.15rem 1.3rem 1.35rem; line-height: 1.75; overflow-x: auto; }
+    .terminal-body p { margin: 0; }
+    .terminal-body .t-line { margin-top: 1rem; }
+    .terminal-body .t-line:first-child { margin-top: 0; }
+    .terminal-body .t-out { color: #b8bcc2; }
+    .prompt { color: #7cd1b8; }
+    .cmd { color: #f4f1ea; }
+    .tag-inline { color: #ff9c7f; }
+    .num-inline { color: #f5c451; }
+    .cursor {
+      display: inline-block; width: .5rem; height: 1em;
+      background: #7cd1b8; vertical-align: -.15em;
+      animation: blink 1.1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .badges { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 2.5rem; }
+    .badge {
+      font-family: var(--mono); font-size: .76rem;
+      padding: .35rem .7rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    }
+    .badge b { color: var(--ink); font-weight: 600; }
+
+    /* ============================================================
+       Sections
+       ============================================================ */
+    section { padding: 3.8rem 0; border-top: 1px solid var(--border); }
+    .section-head { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.9rem; }
+    .section-num {
+      font-family: var(--mono); font-size: .76rem; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft);
+      padding: .25rem .55rem; border-radius: 6px;
+    }
+    h2 { font-size: 1.5rem; letter-spacing: -.025em; margin: 0; font-weight: 700; }
+    h3 { font-size: 1.02rem; margin: 0 0 .5rem; font-weight: 650; }
+    .prose { max-width: 66ch; color: var(--muted); }
+    .prose p { margin: 0 0 .9rem; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { color: var(--ink); }
+
+    /* Profile tiles */
+    .facts {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: .85rem; margin-bottom: 1.75rem;
+    }
+    .fact {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: .9rem 1rem;
+      box-shadow: 0 2px 0 var(--border);
+    }
+    .fact dt {
+      font-family: var(--mono); font-size: .7rem; text-transform: uppercase;
+      letter-spacing: .08em; color: var(--muted); margin-bottom: .25rem;
+    }
+    .fact dd { margin: 0; font-size: .95rem; font-weight: 550; }
+
+    /* Skills */
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .skill-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.2rem;
+      box-shadow: 0 2px 0 var(--border);
+    }
+    .skill-card h3 { display: flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: .9rem; }
+    .skill-card h3::before { content: ""; width: .55rem; height: .55rem; border-radius: 3px; background: var(--accent); }
+    .skill-card:nth-child(2) h3::before { background: var(--teal); }
+    .skill-card:nth-child(3) h3::before { background: #e0a92e; }
+    .tags { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; margin: 0; padding: 0; }
+    .tag {
+      font-family: var(--mono); font-size: .79rem; font-weight: 500;
+      padding: .28rem .62rem; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+    }
+
+    /* Learning progress */
+    .learning { display: grid; gap: 1rem; max-width: 620px; }
+    .progress-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .9rem 1.1rem; }
+    .progress-top { display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; font-weight: 600; margin-bottom: .55rem; }
+    .progress-top span:last-child { font-family: var(--mono); font-size: .8rem; color: var(--muted); font-weight: 500; }
+    .bar { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .bar > i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+    .progress-item:nth-child(2) .bar > i { background: var(--teal); }
+    .progress-item:nth-child(3) .bar > i { background: #e0a92e; }
+    .hint { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin: 1rem 0 0; }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: 0 2px 0 var(--border);
+      display: flex; flex-direction: column;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 5px 0 var(--border); }
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .65rem .95rem; border-bottom: 1px solid var(--border); background: var(--bg);
+      font-family: var(--mono); font-size: .72rem; color: var(--muted);
+    }
+    .card-top .dots { display: flex; gap: .3rem; }
+    .card-top .dots span { width: .5rem; height: .5rem; border-radius: 50%; background: var(--border); }
+    .card-top .dots span:first-child { background: var(--accent); }
+    .card-body { padding: 1.15rem; display: flex; flex-direction: column; flex: 1; }
+    .card h3 { font-size: 1.05rem; margin-bottom: .5rem; }
+    .card p { color: var(--muted); font-size: .92rem; margin: 0 0 1rem; flex: 1; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+    .card-tags span { font-family: var(--mono); font-size: .7rem; padding: .15rem .45rem; border-radius: 5px; background: var(--teal-soft); color: var(--teal); }
+    .card-links { display: flex; gap: 1rem; font-family: var(--mono); font-size: .8rem; font-weight: 600; }
+
+    /* Setup + contact */
+    .two-col { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2rem; align-items: start; }
+    .setup-list { list-style: none; margin: 0; padding: 0; }
+    .setup-list li {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: .7rem 0; border-bottom: 1px dashed var(--border); font-size: .92rem;
+    }
+    .setup-list .key { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+    .setup-list .val { font-weight: 550; text-align: right; }
+    .contact-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: 0 2px 0 var(--border); overflow: hidden; }
+    .contact-list li {
+      display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+      padding: .85rem 1rem; border-bottom: 1px solid var(--border);
+    }
+    .contact-list li:last-child { border-bottom: 0; }
+    .contact-list .key { font-family: var(--mono); font-size: .76rem; color: var(--muted); min-width: 4.5rem; }
+    .contact-list .val { font-size: .93rem; word-break: break-word; }
+    .copy-btn {
+      font-family: var(--mono); font-size: .72rem; font-weight: 600;
+      padding: .25rem .55rem; border: 1px solid var(--border); border-radius: 6px;
+      background: var(--bg); color: var(--muted); cursor: pointer; flex-shrink: 0;
+    }
+    .copy-btn:hover { color: var(--ink); border-color: var(--accent); }
+
+    footer {
+      padding: 2rem 0 3rem;
+      font-family: var(--mono); font-size: .78rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .hero { padding: 3rem 0 2.5rem; }
+      section { padding: 3rem 0; }
+      .menu-btn { display: inline-grid; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: .15rem;
+        padding: .75rem 1.25rem 1rem;
+        background: var(--bg); border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <!-- PLACEHOLDER: first name / handle (no surname) -->
+      <a class="brand" href="#top"><span class="brand-mark">&lt;/&gt;</span> carlos.dev</a>
+
+      <nav aria-label="Main navigation" data-i18n-aria="nav.main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn lang-btn" id="lang-toggle" type="button" aria-label="Switch to German" title="Deutsch / English">EN</button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Light / Dark" data-i18n-aria="nav.theme" data-i18n-title="nav.themeTitle">◐</button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links" data-i18n-aria="nav.menuOpen">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==========================================================
+         HERO
+         PLACEHOLDER: first name / nickname (no surname), age, location, intro text
+         ========================================================== -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <span class="pill" data-i18n="hero.pill">✦ 14 years old · building things for the web</span>
+            <h1 data-i18n="hero.title">Hey, I'm <span class="highlight">Carlos</span> 👋</h1>
+            <p class="role" data-i18n="hero.role">carlos22675 <span class="dot">•</span> Eisenach <span class="dot">•</span> Developer who loves building things</p>
+            <p class="lead" data-i18n="hero.lead">
+              I'm 14 and taught myself programming about a year ago. I build small websites,
+              tools and side projects – and learn something new every day. Here you'll find
+              what I've built and what I'm working on right now.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaProjects">Check out my projects →</a>
+              <a class="btn" href="https://t.me/cxr1os26" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaTelegram">My Telegram ↗</a>
+              <a class="btn" href="https://github.com/carlos22675" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+
+          <div class="terminal" aria-label="Small terminal introduction" data-i18n-aria="hero.terminalLabel">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+              </div>
+              <span class="terminal-title">~/about-me — bash</span>
+            </div>
+            <div class="terminal-body">
+              <p class="t-line"><span class="prompt">$</span> <span class="cmd">whoami</span></p>
+              <p class="t-out" data-i18n="hero.whoamiOut">Carlos, <span class="num-inline">14</span>, self-taught dev from Eisenach</p>
+              <p class="t-line"><span class="prompt">$</span> <span class="cmd" data-i18n="hero.catCmd">cat now.md</span></p>
+              <p class="t-out" data-i18n="hero.catOut1">→ <span class="tag-inline">HTML &amp; CSS</span> for my own sites</p>
+              <p class="t-out" data-i18n="hero.catOut2">→ <span class="tag-inline">Python / C++</span> for small tools</p>
+              <p class="t-out" data-i18n="hero.catOut3">→ currently: <span class="tag-inline">AI Coding</span></p>
+              <p class="t-line"><span class="prompt">$</span> <span class="cmd" data-i18n="hero.echoCmd">echo "Got an idea? Message me!"</span><span class="cursor" aria-hidden="true"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="badges">
+          <span class="badge" data-i18n="hero.badge1">⚡ <b>~1</b> year of learning</span>
+          <span class="badge" data-i18n="hero.badge2">🛠 <b>12</b> projects</span>
+          <span class="badge" data-i18n="hero.badge3">🌱 Always curious</span>
+          <span class="badge" data-i18n="hero.badge4">💻 <b>carlos22675</b> on GitHub</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         ABOUT
+         PLACEHOLDER: all tiles and the text below
+         ========================================================== -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2 id="about-title" data-i18n="about.title">About me</h2>
+        </div>
+
+        <dl class="facts">
+          <div class="fact"><dt data-i18n="about.f1Label">Display name</dt><dd>Carlos E.</dd></div>
+          <div class="fact"><dt data-i18n="about.f2Label">Age</dt><dd>14</dd></div>
+          <div class="fact"><dt data-i18n="about.f3Label">From</dt><dd data-i18n="about.f3Value">Eisenach, Germany</dd></div>
+          <div class="fact"><dt data-i18n="about.f4Label">School / Grade</dt><dd data-i18n="about.f4Value">Secondary school, 8th grade</dd></div>
+          <div class="fact"><dt data-i18n="about.f5Label">Coding since</dt><dd data-i18n="about.f5Value">about a year ago</dd></div>
+          <div class="fact"><dt data-i18n="about.f6Label">Working on</dt><dd data-i18n="about.f6Value">something bigger</dd></div>
+        </dl>
+
+        <div class="prose">
+          <!-- PLACEHOLDER: your own short story -->
+          <p data-i18n="about.story1">
+            <strong>How it started:</strong> I taught myself programming about a year ago. It began with a few
+            tutorials on YouTube, but I quickly wanted to build my own small projects.
+          </p>
+          <p data-i18n="about.story2">
+            I prefer learning by building real projects instead of just following tutorials. When something
+            doesn't work, I try again, read the docs or ask in forums. Outside of coding, I like listening to
+            music and reading books – and spending time outdoors, whether with friends or on my own.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SKILLS & LEARNING PROGRESS
+         PLACEHOLDER: adjust technologies and percentages
+         ========================================================== -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2 id="skills-title" data-i18n="skills.title">Things I know &amp; still want to learn</h2>
+        </div>
+
+        <div class="skill-grid">
+          <div class="skill-card">
+            <h3>Frontend</h3>
+            <ul class="tags">
+              <li class="tag">HTML</li>
+              <li class="tag">CSS</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">Flexbox / Grid</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3 data-i18n="skills.backend">Backend &amp; Co.</h3>
+            <ul class="tags">
+              <li class="tag">Node.js</li>
+              <li class="tag">Python</li>
+              <li class="tag" data-i18n="skills.rest">REST APIs</li>
+              <li class="tag">SQLite</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3 data-i18n="skills.workflow">Workflow</h3>
+            <ul class="tags">
+              <li class="tag">Git &amp; GitHub</li>
+              <li class="tag">VS Code</li>
+              <li class="tag" data-i18n="skills.terminal">Terminal</li>
+              <li class="tag">Figma</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin: 2.25rem 0 1rem;" data-i18n="skills.currently">Currently learning</h3>
+        <div class="learning">
+          <div class="progress-item">
+            <div class="progress-top"><span>HTML</span><span>~86 %</span></div>
+            <div class="bar"><i style="width: 86%"></i></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-top"><span>CSS</span><span>~20 %</span></div>
+            <div class="bar"><i style="width: 20%"></i></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-top"><span>AI Coding</span><span>~70 %</span></div>
+            <div class="bar"><i style="width: 70%"></i></div>
+          </div>
+        </div>
+        <p class="hint" data-i18n="skills.hint">// Percentages are rough estimates, not exact science 😄</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         PROJECTS
+         PLACEHOLDER: names, descriptions, tags and links
+         ========================================================== -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2 id="projects-title" data-i18n="projects.title">Small projects</h2>
+        </div>
+        <div class="projects">
+          <article class="card">
+            <div class="card-top"><span class="dots"><span></span><span></span><span></span></span> 2026 · <span data-i18n="projects.cat">[Category]</span></div>
+            <div class="card-body">
+              <h3 data-i18n="projects.p1Title">[Project 1]</h3>
+              <p data-i18n="projects.p1Desc">[What is it? One sentence about what it does and why you built it.]</p>
+              <div class="card-tags"><span>[HTML]</span><span>[JS]</span><span>[CSS]</span></div>
+              <div class="card-links">
+                <a href="https://github.com/[your-username]/[repo]" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                <a href="[https://your-demo.com]" target="_blank" rel="noopener noreferrer">Live ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="dots"><span></span><span></span><span></span></span> 2025 · <span data-i18n="projects.cat">[Category]</span></div>
+            <div class="card-body">
+              <h3 data-i18n="projects.p2Title">[Project 2]</h3>
+              <p data-i18n="projects.p2Desc">[Short description, e.g. a Discord bot, a calculator or a notes app.]</p>
+              <div class="card-tags"><span>[Python]</span><span>[API]</span></div>
+              <div class="card-links">
+                <a href="https://github.com/[your-username]/[repo]" target="_blank" rel="noopener noreferrer">Code ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="dots"><span></span><span></span><span></span></span> 2024 · <span data-i18n="projects.cat">[Category]</span></div>
+            <div class="card-body">
+              <h3 data-i18n="projects.p3Title">[Project 3]</h3>
+              <p data-i18n="projects.p3Desc">[Short description of your first bigger project – small things count too!]</p>
+              <div class="card-tags"><span>[HTML]</span><span>[CSS]</span></div>
+              <div class="card-links">
+                <a href="https://github.com/[your-username]/[repo]" target="_blank" rel="noopener noreferrer">Code ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SETUP & CONTACT
+         PLACEHOLDER: setup and contact details
+         ========================================================== -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2 id="contact-title" data-i18n="contact.title">My setup &amp; contact</h2>
+        </div>
+        <div class="two-col">
+          <div>
+            <h3 style="margin-bottom: .8rem;" data-i18n="contact.setupTitle">My setup</h3>
+            <ul class="setup-list">
+              <li><span class="key" data-i18n="contact.editor">Editor</span><span class="val">VS Code</span></li>
+              <li><span class="key" data-i18n="contact.os">OS</span><span class="val">Windows 10</span></li>
+              <li><span class="key" data-i18n="contact.browser">Browser</span><span class="val">Opera GX</span></li>
+              <li><span class="key" data-i18n="contact.snack">Favorite coding snack</span><span class="val" data-i18n="contact.snackVal">Cookies</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="prose" style="margin-bottom: 1.1rem;">
+              <p data-i18n="contact.intro">Want to chat, collaborate or ask about my projects? Just drop me a message!</p>
+            </div>
+            <ul class="contact-list">
+              <li>
+                <span class="key" data-i18n="contact.telegram">Telegram</span>
+                <span class="val"><a href="https://t.me/cxr1os26" target="_blank" rel="noopener noreferrer">@cxr1os26</a> ↗</span>
+              </li>
+              <li><span class="key" data-i18n="contact.github">GitHub</span><span class="val"><a href="https://github.com/carlos22675" target="_blank" rel="noopener noreferrer">github.com/carlos22675 ↗</a></span></li>
+              <li><span class="key" data-i18n="contact.discord">Discord</span><span class="val">xr_cxr1os</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> Carlos · <span data-i18n="footer.tagline">built with a lot of curiosity</span></span>
+    <span data-i18n="footer.stack">HTML + CSS + a bit of JS</span>
+  </footer>
+
+  <script>
+    (function () {
+      /* ============================================================
+         Translations (DE / EN)
+         To change a text, edit both dictionaries below.
+         ============================================================ */
+      const I18N = {
+        en: {
+          title: "Carlos · 14 · Dev",
+          description: "Small portfolio of Carlos: projects, tech stack and contact.",
+          "skip": "Skip to content",
+          "nav.main": "Main navigation",
+          "nav.about": "About",
+          "nav.skills": "Skills",
+          "nav.projects": "Projects",
+          "nav.contact": "Contact",
+          "nav.theme": "Toggle color theme",
+          "nav.themeTitle": "Light / Dark",
+          "nav.menuOpen": "Open menu",
+          "nav.menuClose": "Close menu",
+          "lang.switchTo": "Switch to German",
+          "hero.pill": "✦ 14 years old · building things for the web",
+          "hero.title": "Hey, I'm <span class=\"highlight\">Carlos</span> 👋",
+          "hero.role": "carlos22675 <span class=\"dot\">•</span> Eisenach <span class=\"dot\">•</span> Developer who loves building things",
+          "hero.lead": "I'm 14 and taught myself programming about a year ago. I build small websites, tools and side projects – and learn something new every day. Here you'll find what I've built and what I'm working on right now.",
+          "hero.ctaProjects": "Check out my projects →",
+          "hero.ctaTelegram": "My Telegram ↗",
+          "hero.terminalLabel": "Small terminal introduction",
+          "hero.whoamiOut": "Carlos, <span class=\"num-inline\">14</span>, self-taught dev from Eisenach",
+          "hero.catCmd": "cat now.md",
+          "hero.catOut1": "→ <span class=\"tag-inline\">HTML &amp; CSS</span> for my own sites",
+          "hero.catOut2": "→ <span class=\"tag-inline\">Python / C++</span> for small tools",
+          "hero.catOut3": "→ currently: <span class=\"tag-inline\">AI Coding</span>",
+          "hero.echoCmd": "echo \"Got an idea? Message me!\"",
+          "hero.badge1": "⚡ <b>~1</b> year of learning",
+          "hero.badge2": "🛠 <b>12</b> projects",
+          "hero.badge3": "🌱 Always curious",
+          "hero.badge4": "💻 <b>carlos22675</b> on GitHub",
+          "about.title": "About me",
+          "about.f1Label": "Display name",
+          "about.f2Label": "Age",
+          "about.f3Label": "From",
+          "about.f3Value": "Eisenach, Germany",
+          "about.f4Label": "School / Grade",
+          "about.f4Value": "Secondary school, 8th grade",
+          "about.f5Label": "Coding since",
+          "about.f5Value": "about a year ago",
+          "about.f6Label": "Working on",
+          "about.f6Value": "something bigger",
+          "about.story1": "<strong>How it started:</strong> I taught myself programming about a year ago. It began with a few tutorials on YouTube, but I quickly wanted to build my own small projects.",
+          "about.story2": "I prefer learning by building real projects instead of just following tutorials. When something doesn't work, I try again, read the docs or ask in forums. Outside of coding, I like listening to music and reading books – and spending time outdoors, whether with friends or on my own.",
+          "skills.title": "Things I know &amp; still want to learn",
+          "skills.backend": "Backend &amp; Co.",
+          "skills.rest": "REST APIs",
+          "skills.workflow": "Workflow",
+          "skills.terminal": "Terminal",
+          "skills.currently": "Currently learning",
+          "skills.hint": "// Percentages are rough estimates, not exact science 😄",
+          "projects.title": "Small projects",
+          "projects.cat": "[Category]",
+          "projects.p1Title": "[Project 1]",
+          "projects.p1Desc": "[What is it? One sentence about what it does and why you built it.]",
+          "projects.p2Title": "[Project 2]",
+          "projects.p2Desc": "[Short description, e.g. a Discord bot, a calculator or a notes app.]",
+          "projects.p3Title": "[Project 3]",
+          "projects.p3Desc": "[Short description of your first bigger project – small things count too!]",
+          "contact.title": "My setup &amp; contact",
+          "contact.setupTitle": "My setup",
+          "contact.editor": "Editor",
+          "contact.os": "OS",
+          "contact.browser": "Browser",
+          "contact.snack": "Favorite coding snack",
+          "contact.snackVal": "Cookies",
+          "contact.intro": "Want to chat, collaborate or ask about my projects? Just drop me a message!",
+          "contact.telegram": "Telegram",
+          "contact.github": "GitHub",
+          "contact.discord": "Discord",
+          "footer.tagline": "built with a lot of curiosity",
+          "footer.stack": "HTML + CSS + a bit of JS"
+        },
+        de: {
+          title: "Carlos · 14 · Dev",
+          description: "Kleines Portfolio von Carlos: Projekte, Tech-Stack und Kontakt.",
+          "skip": "Zum Inhalt springen",
+          "nav.main": "Hauptnavigation",
+          "nav.about": "Über mich",
+          "nav.skills": "Skills",
+          "nav.projects": "Projekte",
+          "nav.contact": "Kontakt",
+          "nav.theme": "Farbschema wechseln",
+          "nav.themeTitle": "Hell / Dunkel",
+          "nav.menuOpen": "Menü öffnen",
+          "nav.menuClose": "Menü schließen",
+          "lang.switchTo": "Auf Englisch wechseln",
+          "hero.pill": "✦ 14 Jahre alt · baut Sachen fürs Web",
+          "hero.title": "Hey, ich bin <span class=\"highlight\">Carlos</span> 👋",
+          "hero.role": "carlos22675 <span class=\"dot\">•</span> Eisenach <span class=\"dot\">•</span> Developer mit Lust aufs Bauen",
+          "hero.lead": "Ich bin 14 und bringe mir seit ungefähr einem Jahr das Programmieren bei. Ich baue kleine Websites, Tools und Spielereien – und lerne dabei jeden Tag was Neues. Hier zeige ich, was schon entstanden ist und woran ich gerade sitze.",
+          "hero.ctaProjects": "Meine Projekte anschauen →",
+          "hero.ctaTelegram": "Mein Telegram ↗",
+          "hero.terminalLabel": "Kleine Terminal-Vorstellung",
+          "hero.whoamiOut": "Carlos, <span class=\"num-inline\">14</span>, lernender Dev aus Eisenach",
+          "hero.catCmd": "cat aktuell.md",
+          "hero.catOut1": "→ <span class=\"tag-inline\">HTML &amp; CSS</span> für eigene Seiten",
+          "hero.catOut2": "→ <span class=\"tag-inline\">Python / C++</span> für kleine Tools",
+          "hero.catOut3": "→ gerade: <span class=\"tag-inline\">AI Coding</span>",
+          "hero.echoCmd": "echo \"Ideen? Schreib mir!\"",
+          "hero.badge1": "⚡ <b>ungefähr 1</b> Jahr beim Lernen",
+          "hero.badge2": "🛠 <b>12</b> Projekte",
+          "hero.badge3": "🌱 Immer neugierig",
+          "hero.badge4": "💻 <b>carlos22675</b> auf GitHub",
+          "about.title": "Über mich",
+          "about.f1Label": "Anzeigename",
+          "about.f2Label": "Alter",
+          "about.f3Label": "Woher",
+          "about.f3Value": "Eisenach, Deutschland",
+          "about.f4Label": "Schule / Klasse",
+          "about.f4Value": "Realschule, 8. Klasse",
+          "about.f5Label": "Programmiert seit",
+          "about.f5Value": "ungefähr einem Jahr",
+          "about.f6Label": "Macht gerade",
+          "about.f6Value": "etwas größeres",
+          "about.story1": "<strong>Wie alles anfing:</strong> Ich habe mir vor ungefähr einem Jahr selbst das Programmieren beigebracht. Angefangen hat alles mit ein paar Tutorials, die ich mir auf YouTube angeschaut habe. Schnell wollte ich aber mehr und habe angefangen, eigene kleine Projekte zu bauen.",
+          "about.story2": "Ich lerne lieber an echten Projekten als nur aus Tutorials. Wenn etwas nicht funktioniert, probiere ich es nochmal, lese Dokus oder frage in Foren. Neben dem Coden höre ich gerne Musik und lese Bücher. Aber auch draußen unterwegs zu sein, macht mir Spaß – egal ob mit Freunden oder alleine.",
+          "skills.title": "Sachen die ich unteranderem noch lernen will",
+          "skills.backend": "Backend &amp; Co.",
+          "skills.rest": "REST-APIs",
+          "skills.workflow": "Workflow",
+          "skills.terminal": "Terminal",
+          "skills.currently": "Aktuell am Lernen",
+          "skills.hint": "// Prozentwerte sind nur geschätzt, keine exakte Wissenschaft 😄",
+          "projects.title": "Kleine Projekte",
+          "projects.cat": "[Kategorie]",
+          "projects.p1Title": "[Projektname 1]",
+          "projects.p1Desc": "[Was ist das? In einem Satz erklärt, was es macht und warum du es gebaut hast.]",
+          "projects.p2Title": "[Projektname 2]",
+          "projects.p2Desc": "[Kurze Beschreibung. Z. B. ein Discord-Bot, ein Rechner oder eine Notiz-App.]",
+          "projects.p3Title": "[Projektname 3]",
+          "projects.p3Desc": "[Kurze Beschreibung deines ersten größeren Projekts – auch kleine Sachen zählen!]",
+          "contact.title": "Mein Setup &amp; Kontakt",
+          "contact.setupTitle": "Mein Setup",
+          "contact.editor": "Editor",
+          "contact.os": "System",
+          "contact.browser": "Browser",
+          "contact.snack": "Lieblingssnack beim Coden",
+          "contact.snackVal": "Kekse",
+          "contact.intro": "Lust auf einen Austausch, eine Zusammenarbeit oder eine Frage zu meinen Projekten? Schreib mir einfach!",
+          "contact.telegram": "Telegram",
+          "contact.github": "GitHub",
+          "contact.discord": "Discord",
+          "footer.tagline": "mit viel Neugier gebaut",
+          "footer.stack": "HTML + CSS + ein bisschen JS"
+        }
+      };
+
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const menuBtn = document.getElementById('menu-toggle');
+      const navLinks = document.getElementById('nav-links');
+      const langBtn = document.getElementById('lang-toggle');
+
+      // Color theme: saved choice or system preference
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme === 'dark' || storedTheme === 'light') {
+        root.dataset.theme = storedTheme;
+      } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        root.dataset.theme = 'dark';
+      }
+
+      themeBtn.addEventListener('click', function () {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      });
+
+      // Language switch (DE / EN)
+      function applyLanguage(lang) {
+        const dict = I18N[lang] || I18N.en;
+        root.lang = lang;
+        document.title = dict.title;
+        document.getElementById('meta-description').content = dict.description;
+        langBtn.textContent = lang === 'de' ? 'DE' : 'EN';
+        langBtn.setAttribute('aria-label', dict['lang.switchTo']);
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const text = dict[el.dataset.i18n];
+          if (text !== undefined) el.innerHTML = text;
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+          const text = dict[el.dataset.i18nAria];
+          if (text !== undefined) el.setAttribute('aria-label', text);
+        });
+        document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+          const text = dict[el.dataset.i18nTitle];
+          if (text !== undefined) el.setAttribute('title', text);
+        });
+        localStorage.setItem('lang', lang);
+      }
+
+      const storedLang = localStorage.getItem('lang');
+      applyLanguage(storedLang === 'de' ? 'de' : 'en');
+
+      langBtn.addEventListener('click', function () {
+        applyLanguage(root.lang === 'de' ? 'en' : 'de');
+      });
+
+      // Mobile menu
+      menuBtn.addEventListener('click', function () {
+        const open = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? I18N[root.lang]['nav.menuClose'] : I18N[root.lang]['nav.menuOpen']);
+      });
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.setAttribute('aria-label', I18N[root.lang]['nav.menuOpen']);
+        });
+      });
+
+      // Highlight active navigation item
+      const sections = document.querySelectorAll('main section[id]');
+      const links = navLinks.querySelectorAll('a[href^="#"]');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (link) {
+              link.setAttribute('aria-current', link.getAttribute('href') === '#' + entry.target.id ? 'true' : 'false');
+            });
+          });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        sections.forEach(function (section) { observer.observe(section); });
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
