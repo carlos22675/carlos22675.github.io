@@ -13,7 +13,7 @@ A small German-language developer portfolio built with plain HTML, CSS and a bit
 Open `index.html` in your browser. That's it.
 
 ## Edit
-Change the German text directly in `index.html` (the Project 3 card is still a placeholder). Then push your changes:
+Change the German text directly in `index.html`. Then push your changes:
 
 ```bash
 git add index.html
