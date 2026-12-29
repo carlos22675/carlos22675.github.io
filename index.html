@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="de" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- PLACEHOLDER: title and description – first name or nickname only, no surname -->
   <title>Carlos · 14 · Dev</title>
-  <meta name="description" content="Small portfolio of Carlos: projects, tech stack and contact." id="meta-description">
+  <meta name="description" content="Portfolio von Carlos: eigene Projekte, Tech-Stack und Kontakt.">
   <style>
     /* ============================================================
        Colors & basics
@@ -109,11 +108,6 @@
       transition: border-color .15s ease, transform .15s ease;
     }
     .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .lang-btn {
-      width: auto; padding: 0 .6rem;
-      font-family: var(--mono); font-size: .78rem; font-weight: 700;
-      letter-spacing: .04em;
-    }
     .menu-btn { display: none; }
 
     /* ============================================================
@@ -345,55 +339,50 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="site-header">
     <div class="wrap nav-bar">
-      <!-- PLACEHOLDER: first name / handle (no surname) -->
       <a class="brand" href="#top"><span class="brand-mark">&lt;/&gt;</span> carlos.dev</a>
 
-      <nav aria-label="Main navigation" data-i18n-aria="nav.main">
+      <nav aria-label="Hauptnavigation">
         <ul class="nav-links" id="nav-links">
-          <li><a href="#about" data-i18n="nav.about">About</a></li>
-          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
-          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="#about">Über mich</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projekte</a></li>
+          <li><a href="#contact">Kontakt</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn lang-btn" id="lang-toggle" type="button" aria-label="Switch to German" title="Deutsch / English">EN</button>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Light / Dark" data-i18n-aria="nav.theme" data-i18n-title="nav.themeTitle">◐</button>
-        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links" data-i18n-aria="nav.menuOpen">☰</button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Farbschema wechseln" title="Hell / Dunkel">◐</button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links">☰</button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- ==========================================================
-         HERO
-         PLACEHOLDER: first name / nickname (no surname), age, location, intro text
-         ========================================================== -->
+    <!-- HERO -->
     <section class="hero" id="top">
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <span class="pill" data-i18n="hero.pill">✦ 14 years old · building things for the web</span>
-            <h1 data-i18n="hero.title">Hey, I'm <span class="highlight">Carlos</span> 👋</h1>
-            <p class="role" data-i18n="hero.role">carlos22675 <span class="dot">•</span> Eisenach <span class="dot">•</span> Developer who loves building things</p>
-            <p class="lead" data-i18n="hero.lead">
-              I'm 14 and taught myself programming about a year ago. I build small websites,
-              tools and side projects – and learn something new every day. Here you'll find
-              what I've built and what I'm working on right now.
+            <span class="pill">✦ 14 Jahre alt · baut Sachen fürs Web</span>
+            <h1>Hey, ich bin <span class="highlight">Carlos</span> 👋</h1>
+            <p class="role">carlos22675 <span class="dot">•</span> Eisenach <span class="dot">•</span> Developer mit Lust aufs Bauen</p>
+            <p class="lead">
+              Ich bin 14 und bringe mir seit ungefähr einem Jahr das Programmieren bei. Ich baue kleine Websites,
+              Tools und Spielereien – und lerne dabei jeden Tag was Neues. Hier zeige ich, was schon entstanden ist
+              und woran ich gerade sitze.
             </p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaProjects">Check out my projects →</a>
-              <a class="btn" href="https://t.me/cxr1os26" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaTelegram">My Telegram ↗</a>
+              <a class="btn btn-primary" href="#projects">Meine Projekte anschauen →</a>
+              <a class="btn" href="https://t.me/cxr1os26" target="_blank" rel="noopener noreferrer">Mein Telegram ↗</a>
               <a class="btn" href="https://github.com/carlos22675" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
 
-          <div class="terminal" aria-label="Small terminal introduction" data-i18n-aria="hero.terminalLabel">
+          <div class="terminal" aria-label="Kleine Terminal-Vorstellung">
             <div class="terminal-bar">
               <div class="terminal-dots" aria-hidden="true">
                 <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
@@ -402,69 +391,63 @@
             </div>
             <div class="terminal-body">
               <p class="t-line"><span class="prompt">$</span> <span class="cmd">whoami</span></p>
-              <p class="t-out" data-i18n="hero.whoamiOut">Carlos, <span class="num-inline">14</span>, self-taught dev from Eisenach</p>
-              <p class="t-line"><span class="prompt">$</span> <span class="cmd" data-i18n="hero.catCmd">cat now.md</span></p>
-              <p class="t-out" data-i18n="hero.catOut1">→ <span class="tag-inline">HTML &amp; CSS</span> for my own sites</p>
-              <p class="t-out" data-i18n="hero.catOut2">→ <span class="tag-inline">Python / C++</span> for small tools</p>
-              <p class="t-out" data-i18n="hero.catOut3">→ currently: <span class="tag-inline">AI Coding</span></p>
-              <p class="t-line"><span class="prompt">$</span> <span class="cmd" data-i18n="hero.echoCmd">echo "Got an idea? Message me!"</span><span class="cursor" aria-hidden="true"></span></p>
+              <p class="t-out">Carlos, <span class="num-inline">14</span>, lernender Dev aus Eisenach</p>
+              <p class="t-line"><span class="prompt">$</span> <span class="cmd">cat aktuell.md</span></p>
+              <p class="t-out">→ <span class="tag-inline">HTML &amp; CSS</span> für eigene Seiten</p>
+              <p class="t-out">→ <span class="tag-inline">Python / C++</span> für kleine Tools</p>
+              <p class="t-out">→ gerade: <span class="tag-inline">AI Coding</span></p>
+              <p class="t-line"><span class="prompt">$</span> <span class="cmd">echo "Ideen? Schreib mir!"</span><span class="cursor" aria-hidden="true"></span></p>
             </div>
           </div>
         </div>
 
         <div class="badges">
-          <span class="badge" data-i18n="hero.badge1">⚡ <b>~1</b> year of learning</span>
-          <span class="badge" data-i18n="hero.badge2">🛠 <b>12</b> projects</span>
-          <span class="badge" data-i18n="hero.badge3">🌱 Always curious</span>
-          <span class="badge" data-i18n="hero.badge4">💻 <b>carlos22675</b> on GitHub</span>
+          <span class="badge">⚡ <b>~1</b> Jahr beim Lernen</span>
+          <span class="badge">🛠 <b>12</b> Projekte</span>
+          <span class="badge">🌱 Immer neugierig</span>
+          <span class="badge">💻 <b>carlos22675</b> auf GitHub</span>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================
-         ABOUT
-         PLACEHOLDER: all tiles and the text below
-         ========================================================== -->
+    <!-- ÜBER MICH -->
     <section id="about" aria-labelledby="about-title">
       <div class="wrap">
         <div class="section-head">
           <span class="section-num">01</span>
-          <h2 id="about-title" data-i18n="about.title">About me</h2>
+          <h2 id="about-title">Über mich</h2>
         </div>
 
         <dl class="facts">
-          <div class="fact"><dt data-i18n="about.f1Label">Display name</dt><dd>Carlos E.</dd></div>
-          <div class="fact"><dt data-i18n="about.f2Label">Age</dt><dd>14</dd></div>
-          <div class="fact"><dt data-i18n="about.f3Label">From</dt><dd data-i18n="about.f3Value">Eisenach, Germany</dd></div>
-          <div class="fact"><dt data-i18n="about.f4Label">School / Grade</dt><dd data-i18n="about.f4Value">Secondary school, 8th grade</dd></div>
-          <div class="fact"><dt data-i18n="about.f5Label">Coding since</dt><dd data-i18n="about.f5Value">about a year ago</dd></div>
-          <div class="fact"><dt data-i18n="about.f6Label">Working on</dt><dd data-i18n="about.f6Value">something bigger</dd></div>
+          <div class="fact"><dt>Anzeigename</dt><dd>Carlos E.</dd></div>
+          <div class="fact"><dt>Alter</dt><dd>14</dd></div>
+          <div class="fact"><dt>Woher</dt><dd>Eisenach, Deutschland</dd></div>
+          <div class="fact"><dt>Schule / Klasse</dt><dd>Realschule, 8. Klasse</dd></div>
+          <div class="fact"><dt>Programmiert seit</dt><dd>ungefähr einem Jahr</dd></div>
+          <div class="fact"><dt>Macht gerade</dt><dd>etwas Größeres</dd></div>
         </dl>
 
         <div class="prose">
-          <!-- PLACEHOLDER: your own short story -->
-          <p data-i18n="about.story1">
-            <strong>How it started:</strong> I taught myself programming about a year ago. It began with a few
-            tutorials on YouTube, but I quickly wanted to build my own small projects.
+          <p>
+            <strong>Wie alles anfing:</strong> Ich habe mir vor ungefähr einem Jahr selbst das Programmieren
+            beigebracht. Angefangen hat alles mit ein paar Tutorials, die ich mir auf YouTube angeschaut habe.
+            Schnell wollte ich aber mehr und habe angefangen, eigene kleine Projekte zu bauen.
           </p>
-          <p data-i18n="about.story2">
-            I prefer learning by building real projects instead of just following tutorials. When something
-            doesn't work, I try again, read the docs or ask in forums. Outside of coding, I like listening to
-            music and reading books – and spending time outdoors, whether with friends or on my own.
+          <p>
+            Ich lerne lieber an echten Projekten als nur aus Tutorials. Wenn etwas nicht funktioniert, probiere
+            ich es nochmal, lese Dokus oder frage in Foren. Neben dem Coden höre ich gerne Musik und lese Bücher.
+            Aber auch draußen unterwegs zu sein, macht mir Spaß – egal ob mit Freunden oder alleine.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================
-         SKILLS & LEARNING PROGRESS
-         PLACEHOLDER: adjust technologies and percentages
-         ========================================================== -->
+    <!-- SKILLS & LERNFORTSCHRITT -->
     <section id="skills" aria-labelledby="skills-title">
       <div class="wrap">
         <div class="section-head">
           <span class="section-num">02</span>
-          <h2 id="skills-title" data-i18n="skills.title">Things I know &amp; still want to learn</h2>
+          <h2 id="skills-title">Sachen, die ich unter anderem noch lernen will</h2>
         </div>
 
         <div class="skill-grid">
@@ -478,26 +461,26 @@
             </ul>
           </div>
           <div class="skill-card">
-            <h3 data-i18n="skills.backend">Backend &amp; Co.</h3>
+            <h3>Backend &amp; Co.</h3>
             <ul class="tags">
               <li class="tag">Node.js</li>
               <li class="tag">Python</li>
-              <li class="tag" data-i18n="skills.rest">REST APIs</li>
+              <li class="tag">REST-APIs</li>
               <li class="tag">SQLite</li>
             </ul>
           </div>
           <div class="skill-card">
-            <h3 data-i18n="skills.workflow">Workflow</h3>
+            <h3>Workflow</h3>
             <ul class="tags">
               <li class="tag">Git &amp; GitHub</li>
               <li class="tag">VS Code</li>
-              <li class="tag" data-i18n="skills.terminal">Terminal</li>
+              <li class="tag">Terminal</li>
               <li class="tag">Figma</li>
             </ul>
           </div>
         </div>
 
-        <h3 style="margin: 2.25rem 0 1rem;" data-i18n="skills.currently">Currently learning</h3>
+        <h3 style="margin: 2.25rem 0 1rem;">Aktuell am Lernen</h3>
         <div class="learning">
           <div class="progress-item">
             <div class="progress-top"><span>HTML</span><span>~86 %</span></div>
@@ -512,26 +495,23 @@
             <div class="bar"><i style="width: 70%"></i></div>
           </div>
         </div>
-        <p class="hint" data-i18n="skills.hint">// Percentages are rough estimates, not exact science 😄</p>
+        <p class="hint">// Prozentwerte sind nur geschätzt, keine exakte Wissenschaft 😄</p>
       </div>
     </section>
 
-    <!-- ==========================================================
-         PROJECTS
-         PLACEHOLDER: names, descriptions, tags and links
-         ========================================================== -->
+    <!-- PROJEKTE -->
     <section id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-head">
           <span class="section-num">03</span>
-          <h2 id="projects-title" data-i18n="projects.title">Small projects</h2>
+          <h2 id="projects-title">Kleine Projekte</h2>
         </div>
         <div class="projects">
           <article class="card">
-            <div class="card-top"><span class="dots"><span></span><span></span><span></span></span> 2026 · <span data-i18n="projects.p1Cat">Web project</span></div>
+            <div class="card-top"><span class="dots"><span></span><span></span><span></span></span> 2026 · <span>Web-Projekt</span></div>
             <div class="card-body">
-              <h3 data-i18n="projects.p1Title">Forno Rosso – Pizzeria Website</h3>
-              <p data-i18n="projects.p1Desc">Demo site for a fictional pizzeria (in German) with menu category filters, a shopping cart and a simulated checkout – built in vanilla JavaScript to practise DOM rendering and app state.</p>
+              <h3>Forno Rosso – Pizzeria-Website</h3>
+              <p>Demo-Website für eine fiktive Pizzeria mit Kategorie-Filter für die Speisekarte, interaktivem Warenkorb und simulierter Bestellung – mit Vanilla JavaScript gebaut, um DOM-Rendering und App-State zu üben.</p>
               <div class="card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
               <div class="card-links">
                 <a href="https://github.com/carlos22675/pizzeria-demo" target="_blank" rel="noopener noreferrer">Code ↗</a>
@@ -540,10 +520,10 @@
             </div>
           </article>
           <article class="card">
-            <div class="card-top"><span class="dots"><span></span><span></span><span></span></span> 2026 · <span data-i18n="projects.p2Cat">Web tool</span></div>
+            <div class="card-top"><span class="dots"><span></span><span></span><span></span></span> 2026 · <span>Web-Tool</span></div>
             <div class="card-body">
-              <h3 data-i18n="projects.p2Title">Password Generator</h3>
-              <p data-i18n="projects.p2Desc">A German-language password and passphrase generator running 100 % locally in the browser using the Web Crypto API – with character options, an entropy-based strength meter and one-click copy.</p>
+              <h3>Passwort-Generator</h3>
+              <p>Passwort- und Passphrase-Generator, der zu 100 % lokal im Browser über die Web Crypto API arbeitet – mit Zeichenoptionen, Entropie-Stärkeanzeige und Kopier-Button.</p>
               <div class="card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
               <div class="card-links">
                 <a href="https://github.com/carlos22675/password-generator" target="_blank" rel="noopener noreferrer">Code ↗</a>
@@ -552,13 +532,13 @@
             </div>
           </article>
           <article class="card">
-            <div class="card-top"><span class="dots"><span></span><span></span><span></span></span> 2024 · <span data-i18n="projects.cat">[Category]</span></div>
+            <div class="card-top"><span class="dots"><span></span><span></span><span></span></span> 2026 · <span>[Kategorie]</span></div>
             <div class="card-body">
-              <h3 data-i18n="projects.p3Title">[Project 3]</h3>
-              <p data-i18n="projects.p3Desc">[Short description of your first bigger project – small things count too!]</p>
+              <h3>[Projektname 3]</h3>
+              <p>[Kurze Beschreibung deines ersten größeren Projekts – auch kleine Sachen zählen!]</p>
               <div class="card-tags"><span>[HTML]</span><span>[CSS]</span></div>
               <div class="card-links">
-                <a href="https://github.com/[your-username]/[repo]" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                <a href="https://github.com/carlos22675" target="_blank" rel="noopener noreferrer">Code ↗</a>
               </div>
             </div>
           </article>
@@ -566,37 +546,34 @@
       </div>
     </section>
 
-    <!-- ==========================================================
-         SETUP & CONTACT
-         PLACEHOLDER: setup and contact details
-         ========================================================== -->
+    <!-- SETUP & KONTAKT -->
     <section id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="section-head">
           <span class="section-num">04</span>
-          <h2 id="contact-title" data-i18n="contact.title">My setup &amp; contact</h2>
+          <h2 id="contact-title">Mein Setup &amp; Kontakt</h2>
         </div>
         <div class="two-col">
           <div>
-            <h3 style="margin-bottom: .8rem;" data-i18n="contact.setupTitle">My setup</h3>
+            <h3 style="margin-bottom: .8rem;">Mein Setup</h3>
             <ul class="setup-list">
-              <li><span class="key" data-i18n="contact.editor">Editor</span><span class="val">VS Code</span></li>
-              <li><span class="key" data-i18n="contact.os">OS</span><span class="val">Windows 10</span></li>
-              <li><span class="key" data-i18n="contact.browser">Browser</span><span class="val">Opera GX</span></li>
-              <li><span class="key" data-i18n="contact.snack">Favorite coding snack</span><span class="val" data-i18n="contact.snackVal">Cookies</span></li>
+              <li><span class="key">Editor</span><span class="val">VS Code</span></li>
+              <li><span class="key">System</span><span class="val">Windows 10</span></li>
+              <li><span class="key">Browser</span><span class="val">Opera GX</span></li>
+              <li><span class="key">Lieblingssnack beim Coden</span><span class="val">Kekse</span></li>
             </ul>
           </div>
           <div>
             <div class="prose" style="margin-bottom: 1.1rem;">
-              <p data-i18n="contact.intro">Want to chat, collaborate or ask about my projects? Just drop me a message!</p>
+              <p>Lust auf einen Austausch, eine Zusammenarbeit oder eine Frage zu meinen Projekten? Schreib mir einfach!</p>
             </div>
             <ul class="contact-list">
               <li>
-                <span class="key" data-i18n="contact.telegram">Telegram</span>
+                <span class="key">Telegram</span>
                 <span class="val"><a href="https://t.me/cxr1os26" target="_blank" rel="noopener noreferrer">@cxr1os26</a> ↗</span>
               </li>
-              <li><span class="key" data-i18n="contact.github">GitHub</span><span class="val"><a href="https://github.com/carlos22675" target="_blank" rel="noopener noreferrer">github.com/carlos22675 ↗</a></span></li>
-              <li><span class="key" data-i18n="contact.discord">Discord</span><span class="val">xr_cxr1os</span></li>
+              <li><span class="key">GitHub</span><span class="val"><a href="https://github.com/carlos22675" target="_blank" rel="noopener noreferrer">github.com/carlos22675 ↗</a></span></li>
+              <li><span class="key">Discord</span><span class="val">xr_cxr1os</span></li>
             </ul>
           </div>
         </div>
@@ -606,176 +583,21 @@
   </main>
 
   <footer class="wrap">
-    <span>© <span id="year"></span> Carlos · <span data-i18n="footer.tagline">built with a lot of curiosity</span></span>
-    <span data-i18n="footer.stack">HTML + CSS + a bit of JS</span>
+    <span>© <span id="year"></span> Carlos · mit viel Neugier gebaut</span>
+    <span>HTML + CSS + ein bisschen JS</span>
   </footer>
 
   <script>
     (function () {
-      /* ============================================================
-         Translations (DE / EN)
-         To change a text, edit both dictionaries below.
-         ============================================================ */
-      const I18N = {
-        en: {
-          title: "Carlos · 14 · Dev",
-          description: "Small portfolio of Carlos: projects, tech stack and contact.",
-          "skip": "Skip to content",
-          "nav.main": "Main navigation",
-          "nav.about": "About",
-          "nav.skills": "Skills",
-          "nav.projects": "Projects",
-          "nav.contact": "Contact",
-          "nav.theme": "Toggle color theme",
-          "nav.themeTitle": "Light / Dark",
-          "nav.menuOpen": "Open menu",
-          "nav.menuClose": "Close menu",
-          "lang.switchTo": "Switch to German",
-          "hero.pill": "✦ 14 years old · building things for the web",
-          "hero.title": "Hey, I'm <span class=\"highlight\">Carlos</span> 👋",
-          "hero.role": "carlos22675 <span class=\"dot\">•</span> Eisenach <span class=\"dot\">•</span> Developer who loves building things",
-          "hero.lead": "I'm 14 and taught myself programming about a year ago. I build small websites, tools and side projects – and learn something new every day. Here you'll find what I've built and what I'm working on right now.",
-          "hero.ctaProjects": "Check out my projects →",
-          "hero.ctaTelegram": "My Telegram ↗",
-          "hero.terminalLabel": "Small terminal introduction",
-          "hero.whoamiOut": "Carlos, <span class=\"num-inline\">14</span>, self-taught dev from Eisenach",
-          "hero.catCmd": "cat now.md",
-          "hero.catOut1": "→ <span class=\"tag-inline\">HTML &amp; CSS</span> for my own sites",
-          "hero.catOut2": "→ <span class=\"tag-inline\">Python / C++</span> for small tools",
-          "hero.catOut3": "→ currently: <span class=\"tag-inline\">AI Coding</span>",
-          "hero.echoCmd": "echo \"Got an idea? Message me!\"",
-          "hero.badge1": "⚡ <b>~1</b> year of learning",
-          "hero.badge2": "🛠 <b>12</b> projects",
-          "hero.badge3": "🌱 Always curious",
-          "hero.badge4": "💻 <b>carlos22675</b> on GitHub",
-          "about.title": "About me",
-          "about.f1Label": "Display name",
-          "about.f2Label": "Age",
-          "about.f3Label": "From",
-          "about.f3Value": "Eisenach, Germany",
-          "about.f4Label": "School / Grade",
-          "about.f4Value": "Secondary school, 8th grade",
-          "about.f5Label": "Coding since",
-          "about.f5Value": "about a year ago",
-          "about.f6Label": "Working on",
-          "about.f6Value": "something bigger",
-          "about.story1": "<strong>How it started:</strong> I taught myself programming about a year ago. It began with a few tutorials on YouTube, but I quickly wanted to build my own small projects.",
-          "about.story2": "I prefer learning by building real projects instead of just following tutorials. When something doesn't work, I try again, read the docs or ask in forums. Outside of coding, I like listening to music and reading books – and spending time outdoors, whether with friends or on my own.",
-          "skills.title": "Things I know &amp; still want to learn",
-          "skills.backend": "Backend &amp; Co.",
-          "skills.rest": "REST APIs",
-          "skills.workflow": "Workflow",
-          "skills.terminal": "Terminal",
-          "skills.currently": "Currently learning",
-          "skills.hint": "// Percentages are rough estimates, not exact science 😄",
-          "projects.title": "Small projects",
-          "projects.cat": "[Category]",
-          "projects.p1Cat": "Web project",
-          "projects.p1Title": "Forno Rosso – Pizzeria Website",
-          "projects.p1Desc": "Demo site for a fictional pizzeria (in German) with menu category filters, a shopping cart and a simulated checkout – built in vanilla JavaScript to practise DOM rendering and app state.",
-          "projects.p2Cat": "Web tool",
-          "projects.p2Title": "Password Generator",
-          "projects.p2Desc": "A German-language password and passphrase generator running 100 % locally in the browser using the Web Crypto API – with character options, an entropy-based strength meter and one-click copy.",
-          "projects.p3Title": "[Project 3]",
-          "projects.p3Desc": "[Short description of your first bigger project – small things count too!]",
-          "contact.title": "My setup &amp; contact",
-          "contact.setupTitle": "My setup",
-          "contact.editor": "Editor",
-          "contact.os": "OS",
-          "contact.browser": "Browser",
-          "contact.snack": "Favorite coding snack",
-          "contact.snackVal": "Cookies",
-          "contact.intro": "Want to chat, collaborate or ask about my projects? Just drop me a message!",
-          "contact.telegram": "Telegram",
-          "contact.github": "GitHub",
-          "contact.discord": "Discord",
-          "footer.tagline": "built with a lot of curiosity",
-          "footer.stack": "HTML + CSS + a bit of JS"
-        },
-        de: {
-          title: "Carlos · 14 · Dev",
-          description: "Kleines Portfolio von Carlos: Projekte, Tech-Stack und Kontakt.",
-          "skip": "Zum Inhalt springen",
-          "nav.main": "Hauptnavigation",
-          "nav.about": "Über mich",
-          "nav.skills": "Skills",
-          "nav.projects": "Projekte",
-          "nav.contact": "Kontakt",
-          "nav.theme": "Farbschema wechseln",
-          "nav.themeTitle": "Hell / Dunkel",
-          "nav.menuOpen": "Menü öffnen",
-          "nav.menuClose": "Menü schließen",
-          "lang.switchTo": "Auf Englisch wechseln",
-          "hero.pill": "✦ 14 Jahre alt · baut Sachen fürs Web",
-          "hero.title": "Hey, ich bin <span class=\"highlight\">Carlos</span> 👋",
-          "hero.role": "carlos22675 <span class=\"dot\">•</span> Eisenach <span class=\"dot\">•</span> Developer mit Lust aufs Bauen",
-          "hero.lead": "Ich bin 14 und bringe mir seit ungefähr einem Jahr das Programmieren bei. Ich baue kleine Websites, Tools und Spielereien – und lerne dabei jeden Tag was Neues. Hier zeige ich, was schon entstanden ist und woran ich gerade sitze.",
-          "hero.ctaProjects": "Meine Projekte anschauen →",
-          "hero.ctaTelegram": "Mein Telegram ↗",
-          "hero.terminalLabel": "Kleine Terminal-Vorstellung",
-          "hero.whoamiOut": "Carlos, <span class=\"num-inline\">14</span>, lernender Dev aus Eisenach",
-          "hero.catCmd": "cat aktuell.md",
-          "hero.catOut1": "→ <span class=\"tag-inline\">HTML &amp; CSS</span> für eigene Seiten",
-          "hero.catOut2": "→ <span class=\"tag-inline\">Python / C++</span> für kleine Tools",
-          "hero.catOut3": "→ gerade: <span class=\"tag-inline\">AI Coding</span>",
-          "hero.echoCmd": "echo \"Ideen? Schreib mir!\"",
-          "hero.badge1": "⚡ <b>ungefähr 1</b> Jahr beim Lernen",
-          "hero.badge2": "🛠 <b>12</b> Projekte",
-          "hero.badge3": "🌱 Immer neugierig",
-          "hero.badge4": "💻 <b>carlos22675</b> auf GitHub",
-          "about.title": "Über mich",
-          "about.f1Label": "Anzeigename",
-          "about.f2Label": "Alter",
-          "about.f3Label": "Woher",
-          "about.f3Value": "Eisenach, Deutschland",
-          "about.f4Label": "Schule / Klasse",
-          "about.f4Value": "Realschule, 8. Klasse",
-          "about.f5Label": "Programmiert seit",
-          "about.f5Value": "ungefähr einem Jahr",
-          "about.f6Label": "Macht gerade",
-          "about.f6Value": "etwas größeres",
-          "about.story1": "<strong>Wie alles anfing:</strong> Ich habe mir vor ungefähr einem Jahr selbst das Programmieren beigebracht. Angefangen hat alles mit ein paar Tutorials, die ich mir auf YouTube angeschaut habe. Schnell wollte ich aber mehr und habe angefangen, eigene kleine Projekte zu bauen.",
-          "about.story2": "Ich lerne lieber an echten Projekten als nur aus Tutorials. Wenn etwas nicht funktioniert, probiere ich es nochmal, lese Dokus oder frage in Foren. Neben dem Coden höre ich gerne Musik und lese Bücher. Aber auch draußen unterwegs zu sein, macht mir Spaß – egal ob mit Freunden oder alleine.",
-          "skills.title": "Sachen die ich unteranderem noch lernen will",
-          "skills.backend": "Backend &amp; Co.",
-          "skills.rest": "REST-APIs",
-          "skills.workflow": "Workflow",
-          "skills.terminal": "Terminal",
-          "skills.currently": "Aktuell am Lernen",
-          "skills.hint": "// Prozentwerte sind nur geschätzt, keine exakte Wissenschaft 😄",
-          "projects.title": "Kleine Projekte",
-          "projects.cat": "[Kategorie]",
-          "projects.p1Cat": "Web-Projekt",
-          "projects.p1Title": "Forno Rosso – Pizzeria-Website",
-          "projects.p1Desc": "Demo-Website für eine fiktive Pizzeria mit Kategorie-Filter für die Speisekarte, interaktivem Warenkorb und simulierter Bestellung – mit Vanilla JavaScript gebaut, um DOM-Rendering und App-State zu üben.",
-          "projects.p2Cat": "Web-Tool",
-          "projects.p2Title": "Passwort-Generator",
-          "projects.p2Desc": "Ein Passwort- und Passphrase-Generator (auf Deutsch), der zu 100 % lokal im Browser über die Web Crypto API arbeitet – mit Zeichenoptionen, Entropie-Stärkeanzeige und Kopier-Button.",
-          "projects.p3Title": "[Projektname 3]",
-          "projects.p3Desc": "[Kurze Beschreibung deines ersten größeren Projekts – auch kleine Sachen zählen!]",
-          "contact.title": "Mein Setup &amp; Kontakt",
-          "contact.setupTitle": "Mein Setup",
-          "contact.editor": "Editor",
-          "contact.os": "System",
-          "contact.browser": "Browser",
-          "contact.snack": "Lieblingssnack beim Coden",
-          "contact.snackVal": "Kekse",
-          "contact.intro": "Lust auf einen Austausch, eine Zusammenarbeit oder eine Frage zu meinen Projekten? Schreib mir einfach!",
-          "contact.telegram": "Telegram",
-          "contact.github": "GitHub",
-          "contact.discord": "Discord",
-          "footer.tagline": "mit viel Neugier gebaut",
-          "footer.stack": "HTML + CSS + ein bisschen JS"
-        }
-      };
-
       const root = document.documentElement;
       const themeBtn = document.getElementById('theme-toggle');
       const menuBtn = document.getElementById('menu-toggle');
       const navLinks = document.getElementById('nav-links');
-      const langBtn = document.getElementById('lang-toggle');
 
-      // Color theme: saved choice or system preference
+      // Alten Sprach-Speicherwert aus früheren Versionen aufräumen
+      try { localStorage.removeItem('lang'); } catch (e) {}
+
+      // Farbschema: gespeicherte Auswahl oder Systemeinstellung
       const storedTheme = localStorage.getItem('theme');
       if (storedTheme === 'dark' || storedTheme === 'light') {
         root.dataset.theme = storedTheme;
@@ -789,48 +611,17 @@
         localStorage.setItem('theme', next);
       });
 
-      // Language switch (DE / EN)
-      function applyLanguage(lang) {
-        const dict = I18N[lang] || I18N.en;
-        root.lang = lang;
-        document.title = dict.title;
-        document.getElementById('meta-description').content = dict.description;
-        langBtn.textContent = lang === 'de' ? 'DE' : 'EN';
-        langBtn.setAttribute('aria-label', dict['lang.switchTo']);
-
-        document.querySelectorAll('[data-i18n]').forEach(function (el) {
-          const text = dict[el.dataset.i18n];
-          if (text !== undefined) el.innerHTML = text;
-        });
-        document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
-          const text = dict[el.dataset.i18nAria];
-          if (text !== undefined) el.setAttribute('aria-label', text);
-        });
-        document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
-          const text = dict[el.dataset.i18nTitle];
-          if (text !== undefined) el.setAttribute('title', text);
-        });
-        localStorage.setItem('lang', lang);
-      }
-
-      const storedLang = localStorage.getItem('lang');
-      applyLanguage(storedLang === 'de' ? 'de' : 'en');
-
-      langBtn.addEventListener('click', function () {
-        applyLanguage(root.lang === 'de' ? 'en' : 'de');
-      });
-
-      // Mobile menu
+      // Mobiles Menü
       menuBtn.addEventListener('click', function () {
         const open = navLinks.classList.toggle('open');
         menuBtn.setAttribute('aria-expanded', String(open));
-        menuBtn.setAttribute('aria-label', open ? I18N[root.lang]['nav.menuClose'] : I18N[root.lang]['nav.menuOpen']);
+        menuBtn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
       });
       navLinks.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', function () {
           navLinks.classList.remove('open');
           menuBtn.setAttribute('aria-expanded', 'false');
-          menuBtn.setAttribute('aria-label', I18N[root.lang]['nav.menuOpen']);
+          menuBtn.setAttribute('aria-label', 'Menü öffnen');
         });
       });
 

@@ -1,19 +1,19 @@
 # carlos.dev
 
-A small developer portfolio built with plain HTML, CSS and a bit of JavaScript. No frameworks, no build step.
+A small German-language developer portfolio built with plain HTML, CSS and a bit of JavaScript. No frameworks, no build step.
 
 **Live:** https://carlos22675.github.io/
 
 ## What's inside
 - Hero with a small terminal intro
 - About, skills & learning progress, projects, setup & contact (Telegram, GitHub, Discord)
-- German / English language switch, light/dark theme toggle, responsive layout, no external dependencies
+- German-language interface, light/dark theme toggle, responsive layout, no external dependencies
 
 ## Run locally
 Open `index.html` in your browser. That's it.
 
 ## Edit
-Change the text directly in `index.html`. Search for `PLACEHOLDER` to find unfinished parts. Then push your changes:
+Change the German text directly in `index.html` (the Project 3 card is still a placeholder). Then push your changes:
 
 ```bash
 git add index.html
