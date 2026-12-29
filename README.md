@@ -6,7 +6,7 @@ A small German-language developer portfolio built with plain HTML, CSS and a bit
 
 ## What's inside
 - Hero with a small terminal intro
-- About, skills & learning progress, projects, setup & contact (Telegram, GitHub, Discord)
+- About, skills & learning progress (including web development and an interest in servers, Linux, Docker, Proxmox and self-hosting), projects, setup & contact (Telegram, GitHub, Discord)
 - German-language interface, light/dark theme toggle, responsive layout, no external dependencies
 
 ## Run locally
